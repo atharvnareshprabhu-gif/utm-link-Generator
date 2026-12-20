@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Influencer &amp; Brand Sponsorship Link Builder — Free UTM &amp; QR Generator</title>
+  <meta name="description" content="Create GA4 UTM tracking links for influencer campaigns, auto-generate creator briefs, and download custom branded QR codes in PNG & SVG." />
+  <link rel="canonical" href="https://yourdomain.com/" />
+
+  <meta property="og:title" content="Influencer & Brand Sponsorship Link Builder" />
+  <meta property="og:description" content="Build influencer UTM links, creator brief messages, and custom branded QR codes instantly." />
+  <meta property="og:type" content="website" />
+
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://unpkg.com/qr-code-styling@1.6.0-rc.1/lib/qr-code-styling.js"></script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Influencer & Brand Sponsorship Link Builder",
+    "applicationCategory": "BusinessApplication",
+    "operatingSystem": "Web Browser",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    },
+    "description": "Free client-side utility to generate Google Analytics 4 UTM links, creator outreach briefs, and custom QR codes with logo in PNG and SVG."
+  }
+  </script>
+</head>
+<body>
+
+  <div class="wrap">
+    <header class="topbar">
+      <div class="title-group">
+        <h1>Sponsorship Link Studio</h1>
+        <p class="lead">GA4 campaign links, creator briefs, and branded QR codes.</p>
+      </div>
+      <span class="status-pill">Client-side &middot; GA4 Ready</span>
+    </header>
+
+    <main class="studio">
+      <!-- Left: Sponsorship Link Builder -->
+      <section class="panel" aria-label="Influencer Link Builder">
+        <div>
+          <div class="panel-head">
+            <span class="panel-title">Campaign &amp; Creator Parameters</span>
+            <label class="clean-toggle" title="Lowercase &amp; hyphens/underscores for clean GA4 reporting">
+              <input type="checkbox" id="clean-toggle" checked />
+              Auto-clean tags
+            </label>
+          </div>
+
+          <div class="presets" id="presets" role="group" aria-label="Platform presets">
+            <button type="button" class="chip active" data-source="instagram" data-medium="bio_link">Instagram</button>
+            <button type="button" class="chip" data-source="youtube" data-medium="video_description">YouTube</button>
+            <button type="button" class="chip" data-source="linkedin" data-medium="pinned_comment">LinkedIn</button>
+            <button type="button" class="chip" data-source="x" data-medium="bio_link">X (Twitter)</button>
+            <button type="button" class="chip" data-source="whatsapp" data-medium="story_sticker">WhatsApp</button>
+          </div>
+
+          <div class="fields">
+            <div class="field span-2">
+              <label for="dest-url">Destination URL</label>
+              <input type="url" id="dest-url" value="https://example.com/offer" placeholder="https://example.com/page" />
+              <span class="err" id="url-err">Enter a valid URL</span>
+            </div>
+
+            <div class="field">
+              <label for="utm-source">Platform</label>
+              <select id="utm-source">
+                <option value="instagram" selected>Instagram</option>
+                <option value="youtube">YouTube</option>
+                <option value="linkedin">LinkedIn</option>
+                <option value="x">X (Twitter)</option>
+                <option value="whatsapp">WhatsApp</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="utm-medium">Deliverable / Placement</label>
+              <select id="utm-medium">
+                <option value="bio_link" selected>Bio Link</option>
+                <option value="story_sticker">Story Sticker</option>
+                <option value="reel_short">Reel/Short</option>
+                <option value="video_description">Video Description</option>
+                <option value="pinned_comment">Pinned Comment</option>
+              </select>
+            </div>
+
+            <div class="field span-2">
+              <label for="utm-campaign">Campaign Name</label>
+              <input type="text" id="utm-campaign" value="Diwali Launch 2026" placeholder="e.g. Diwali Launch 2026" />
+            </div>
+
+            <div class="field">
+              <label for="utm-content">Creator Handle</label>
+              <input type="text" id="utm-content" value="@rahul_tech" placeholder="@rahul_tech" />
+            </div>
+
+            <div class="field">
+              <label for="utm-term">Term <span class="opt">(Optional)</span></label>
+              <input type="text" id="utm-term" placeholder="Optional" />
+            </div>
+          </div>
+        </div>
+
+        <div class="result-stack">
+          <div class="output">
+            <div class="url-box" id="url-out" title=""></div>
+            <button type="button" class="btn btn-primary" id="copy-url">Copy URL</button>
+          </div>
+
+          <div class="brief-box" id="brief-box">
+            <div class="brief-head">
+              <span class="brief-label">Creator Brief</span>
+              <button type="button" class="btn btn-soft btn-sm" id="copy-brief">Copy Message</button>
+            </div>
+            <p class="brief-text" id="brief-text"></p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Right: QR Code -->
+      <section class="panel" aria-label="QR Code Generator">
+        <div>
+          <div class="panel-head">
+            <span class="panel-title">QR Asset</span>
+          </div>
+
+          <div class="qr-box">
+            <div id="qr-mount"></div>
+            <div class="warn-pill" id="warn-pill">Low contrast — test scan</div>
+          </div>
+
+          <div class="qr-options">
+            <div class="field">
+              <label for="fg-pick">Foreground</label>
+              <div class="swatch-field">
+                <input type="color" id="fg-pick" value="#1d1d1f" />
+                <span id="fg-val">#1d1d1f</span>
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="bg-pick">Background</label>
+              <div class="swatch-field">
+                <input type="color" id="bg-pick" value="#ffffff" />
+                <span id="bg-val">#ffffff</span>
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="dot-pick">Module Shape</label>
+              <select id="dot-pick">
+                <option value="rounded" selected>Rounded</option>
+                <option value="square">Square</option>
+                <option value="dots">Dots</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="logo-pick">Brand Mark</label>
+              <div class="logo-slot">
+                <input type="file" id="logo-pick" accept="image/png,image/jpeg,image/svg+xml,image/webp" />
+                <button type="button" class="x-btn hidden" id="logo-clear" aria-label="Remove logo">&times;</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="qr-actions">
+          <button type="button" class="btn btn-primary" id="save-png">Export PNG</button>
+          <button type="button" class="btn btn-soft" id="save-svg">Export SVG</button>
+        </div>
+      </section>
+    </main>
+
+    <!-- Monetization Hooks (UI Only) -->
+    <section class="extras" aria-label="Pro Kit and Recommended Tools">
+      <a href="#pro-kit" class="btn-pro">
+        <span class="pro-copy">
+          <strong>Download Pro Influencer ROI Tracker &amp; Contract Kit ($12 / ₹699)</strong>
+          <small>Sheets attribution model, usage-rights clauses, and creator payout log</small>
+        </span>
+        <span class="pro-arrow" aria-hidden="true">&rarr;</span>
+      </a>
+
+      <div class="tools-card">
+        <div class="tools-head">
+          <span class="panel-title">Recommended Tools</span>
+          <span class="tools-note">Partner links</span>
+        </div>
+        <div class="tools-list">
+          <a href="#affiliate-tool-1" class="tool-link" target="_blank" rel="noopener noreferrer">
+            <strong>Link Shortener Pro</strong>
+            <span>Branded custom domains &amp; real-time click telemetry</span>
+          </a>
+          <a href="#affiliate-tool-2" class="tool-link" target="_blank" rel="noopener noreferrer">
+            <strong>Creator CRM &amp; Payouts</strong>
+            <span>Deliverables, invoices, and campaign ROI in one place</span>
+          </a>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <footer class="foot">
+    <span>100% browser-based &middot; Static QRs never expire</span>
+    <span>Built for brands &amp; performance teams</span>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
